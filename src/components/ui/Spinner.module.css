@@ -1,0 +1,40 @@
+.spinner {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 6.25%);
+  width: 12.5%;
+  height: 100%;
+  transform: rotate(calc(var(--i) * 45deg));
+  animation: fade 0.8s linear infinite;
+  animation-delay: calc(-0.8s + (0.8s / 8) * var(--i));
+}
+
+.leaf::before {
+  content: "";
+  display: block;
+  height: 30%;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    animation-duration: 1.6s !important;
+  }
+}
