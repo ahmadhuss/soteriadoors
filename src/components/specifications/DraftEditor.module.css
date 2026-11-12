@@ -1,0 +1,132 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.empty,
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.door {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.door:disabled {
+  background: var(--color-surface-alt);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.flags {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-bg);
+  border: 1px solid #f0d9a0;
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+
+.flagsTitle {
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.flags ul {
+  padding-left: 1.1rem;
+}
+
+.grid {
+  align-items: start;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.span3 {
+  grid-column: 1 / -1;
+}
+
+.hardware {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border-strong);
+}
+
+.hardwareHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hardwareHead h4 {
+  font-size: var(--text-md);
+}
+
+.hwRow {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) 6rem 11.5rem auto;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.hwRemove {
+  margin-top: 1.75rem;
+}
+
+.doorActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.approvedNote {
+  font-size: var(--text-sm);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span2,
+  .span3 {
+    grid-column: 1 / -1;
+  }
+
+  .hwRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .grid,
+  .hwRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
