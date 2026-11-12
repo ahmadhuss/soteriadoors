@@ -1,0 +1,7 @@
+Stair cores and plant rooms (fire and smoke separation).
+
+Door D-301, 2 units, 2100mm high x 1000mm wide, fire resistance 90 minutes, steel frame. 4 hinges required. Closer required. Lockset required.
+
+Door D-302, 1 unit, 2100 x 900mm, smoke door with perimeter seals required. Hinges required. Closer selection to be confirmed.
+
+Door D-303, 3 units, 2100mm high x 900mm wide, 60 minutes fire rating, hollow-metal frame. Hinges required. Seals required. Handle set not specified.

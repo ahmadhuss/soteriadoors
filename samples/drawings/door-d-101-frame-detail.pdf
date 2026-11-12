@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1293 >>
+stream
+0.15 0.15 0.2 RG 1.2 w
+20 20 802 555 re S
+572 20 250 118 re S
+572 112 m 822 112 l S
+572 86 m 822 86 l S
+572 60 m 822 60 l S
+742 60 m 742 20 l S
+0.45 0.04 0.72 rg
+572 112 250 26 re f
+1 1 1 rg
+BT /F2 11 Tf 580 120 Td (ATOME MANUFACTURING) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 580 94 Td (Project: PRJ-1001 - Riverside Commercial Office) Tj ET
+BT /F2 10 Tf 580 68 Td (Door D-101 - Frame detail) Tj ET
+BT /F1 8 Tf 580 44 Td (Scale 1:5) Tj ET
+BT /F1 8 Tf 580 30 Td (12 Nov 2026) Tj ET
+BT /F2 14 Tf 750 44 Td (Rev A) Tj ET
+BT /F1 7 Tf 750 28 Td (Issued for review) Tj ET
+0.15 0.15 0.2 RG 1.6 w
+120 220 90 260 re S
+0.9 0.9 0.93 rg
+120 220 90 260 re f
+0.15 0.15 0.2 RG 1.6 w
+120 220 90 260 re S
+0.97 0.9 0.7 rg
+210 250 34 200 re f
+0.15 0.15 0.2 RG 1.2 w
+210 250 34 200 re S
+0.45 0.04 0.72 rg
+205 262 5 176 re f
+0 0 0 rg
+0.4 0.4 0.45 RG 0.6 w
+260 450 m 360 470 l S
+205 438 m 360 400 l S
+244 300 m 360 330 l S
+120 480 m 360 520 l S
+BT /F1 9 Tf 364 470 Td (Door leaf \(timber core\)) Tj ET
+BT /F1 9 Tf 364 398 Td (Perimeter seal) Tj ET
+BT /F1 9 Tf 364 328 Td (Hinge side, 3 hinges per door) Tj ET
+BT /F1 9 Tf 364 518 Td (Steel frame, wall return) Tj ET
+BT /F2 11 Tf 80 510 Td (SECTION A-A) Tj ET
+BT /F1 8 Tf 80 120 Td (Indicative detail for review. Ratings and hardware to be confirmed by technical approval.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001596 00000 n 
+0000001666 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1741
+%%EOF

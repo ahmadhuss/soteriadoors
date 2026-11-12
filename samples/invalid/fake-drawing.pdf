@@ -1,0 +1,2 @@
+This file is named .pdf but is just text. The upload check also inspects the file content,
+so it should be rejected as not being a real PDF.

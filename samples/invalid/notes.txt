@@ -1,0 +1,2 @@
+This is a plain-text file. Drawing uploads only accept PDF, PNG and JPEG, so uploading this
+to the Drawings screen should be rejected.

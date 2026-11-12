@@ -1,0 +1,119 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2429 >>
+stream
+0.15 0.15 0.2 RG 1.2 w
+20 20 802 555 re S
+572 20 250 118 re S
+572 112 m 822 112 l S
+572 86 m 822 86 l S
+572 60 m 822 60 l S
+742 60 m 742 20 l S
+0.45 0.04 0.72 rg
+572 112 250 26 re f
+1 1 1 rg
+BT /F2 11 Tf 580 120 Td (ATOME MANUFACTURING) Tj ET
+0 0 0 rg
+BT /F1 9 Tf 580 94 Td (Project: PRJ-1001 - Riverside Commercial Office) Tj ET
+BT /F2 10 Tf 580 68 Td (Level 1 - Door plan) Tj ET
+BT /F1 8 Tf 580 44 Td (Scale 1:100) Tj ET
+BT /F1 8 Tf 580 30 Td (12 Nov 2026) Tj ET
+BT /F2 14 Tf 750 44 Td (Rev C) Tj ET
+BT /F1 7 Tf 750 28 Td (Issued for review) Tj ET
+0.15 0.15 0.2 RG 2.2 w
+60 190 560 340 re S
+0.15 0.15 0.2 RG 1.4 w
+60 330 m 620 330 l S
+60 390 m 620 390 l S
+200 190 m 200 330 l S
+200 390 m 200 530 l S
+340 190 m 340 330 l S
+340 390 m 340 530 l S
+480 190 m 480 330 l S
+480 390 m 480 530 l S
+0.35 0.35 0.4 rg
+BT /F1 9 Tf 78 255 Td (Room A) Tj ET
+BT /F1 9 Tf 218 255 Td (Room B) Tj ET
+BT /F1 9 Tf 358 255 Td (Room C) Tj ET
+BT /F1 9 Tf 498 255 Td (Room D) Tj ET
+BT /F1 9 Tf 78 455 Td (Room E) Tj ET
+BT /F1 9 Tf 218 455 Td (Room F) Tj ET
+BT /F1 9 Tf 358 455 Td (Room G) Tj ET
+BT /F1 9 Tf 498 455 Td (Room H) Tj ET
+BT /F2 9 Tf 260 355 Td (LEVEL 1 CORRIDOR) Tj ET
+0 0 0 rg
+1 1 1 RG 6 w
+90 330 m 126 330 l S
+0.3 0.3 0.35 RG 1.2 w
+126 330 m 126 310.1172 109.8828 294 90 294 c S
+90 330 m 90 294 l S
+0.45 0.04 0.72 rg
+BT /F2 8 Tf 100 280 Td (D-101) Tj ET
+0 0 0 rg
+1 1 1 RG 6 w
+230 390 m 266 390 l S
+0.3 0.3 0.35 RG 1.2 w
+266 390 m 266 409.8828 249.8828 426 230 426 c S
+230 390 m 230 426 l S
+0.45 0.04 0.72 rg
+BT /F2 8 Tf 240 434 Td (D-102) Tj ET
+0 0 0 rg
+1 1 1 RG 6 w
+370 330 m 406 330 l S
+0.3 0.3 0.35 RG 1.2 w
+406 330 m 406 310.1172 389.8828 294 370 294 c S
+370 330 m 370 294 l S
+0.45 0.04 0.72 rg
+BT /F2 8 Tf 380 280 Td (D-103) Tj ET
+0 0 0 rg
+1 1 1 RG 6 w
+510 390 m 546 390 l S
+0.3 0.3 0.35 RG 1.2 w
+546 390 m 546 409.8828 529.8828 426 510 426 c S
+510 390 m 510 426 l S
+0.45 0.04 0.72 rg
+BT /F2 8 Tf 520 434 Td (D-104) Tj ET
+0 0 0 rg
+0.5 0.5 0.55 RG 0.5 w
+60 170 m 620 170 l S
+60 165 m 60 175 l S
+620 165 m 620 175 l S
+0 0 0 rg
+BT /F1 8 Tf 300 158 Td (16 000) Tj ET
+BT /F2 9 Tf 650 500 Td (NOTES) Tj ET
+BT /F1 8 Tf 650 484 Td (1. Door marks refer to the door schedule.) Tj ET
+BT /F1 8 Tf 650 471 Td (2. Fire ratings per specification;) Tj ET
+BT /F1 8 Tf 650 458 Td (   technical approval required.) Tj ET
+BT /F1 8 Tf 650 445 Td (3. Do not scale from this drawing.) Tj ET
+BT /F1 8 Tf 650 432 Td (4. Revision C: updated door swings.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002732 00000 n 
+0000002802 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2877
+%%EOF

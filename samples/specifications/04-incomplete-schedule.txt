@@ -1,0 +1,7 @@
+Basement store rooms: incomplete notes, used to test validation.
+
+Door D-401 requires a fire rating of 30 minutes. Quantity and dimensions are to be confirmed.
+
+Door D-402, quantity 5, dimensions to be confirmed. Hardware to be selected by the architect.
+
+Door D-403, 2 units, 2100 x 900mm. Timber door. Hinges required.
