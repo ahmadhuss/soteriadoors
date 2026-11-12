@@ -1,0 +1,337 @@
+// Atome Manufacturing database schema.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  REVIEWER
+}
+
+enum ProjectStatus {
+  DRAFT
+  SPECIFICATION_REVIEW
+  QUOTATION
+  APPROVED
+  MANUFACTURING
+  DISPATCHED
+  COMPLETED
+}
+
+enum ExtractionMode {
+  RULE_BASED
+  LIVE_AI
+}
+
+enum SpecificationStatus {
+  NEEDS_REVIEW
+  DRAFT_SAVED
+  APPROVED
+  RETURNED
+}
+
+enum DoorCategory {
+  FIRE_RATED
+  SMOKE_RATED
+  STANDARD
+  OTHER
+}
+
+enum ReviewStatus {
+  DRAFT
+  APPROVED
+}
+
+enum HardwareCategory {
+  HINGE
+  LOCKSET
+  HANDLE
+  CLOSER
+  SEAL
+  OTHER
+}
+
+enum RevisionStatus {
+  DRAFT
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum QuotationMode {
+  LOCAL
+  ODOO
+}
+
+enum QuotationStatus {
+  PENDING
+  DRAFT
+  FAILED
+}
+
+enum SyncState {
+  NOT_SYNCED
+  SYNCED
+  FAILED
+  NEEDS_RECONCILIATION
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(REVIEWER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  reviewedSpecifications Specification[]
+  reviewedRevisions      DrawingRevision[] @relation("RevisionReviewer")
+  releasedRevisions      DrawingRevision[] @relation("RevisionReleaser")
+  uploadedRevisions      DrawingRevision[] @relation("RevisionUploader")
+  activityEvents         ActivityEvent[]
+  quotations             Quotation[]
+}
+
+model Customer {
+  id            String   @id @default(cuid())
+  name          String   @unique
+  contactEmail  String?
+  phone         String?
+  odooPartnerId Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  projects Project[]
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  reference   String        @unique
+  name        String
+  customerId  String
+  location    String?
+  description String?
+  startDate   DateTime?
+  targetDate  DateTime?
+  status      ProjectStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  customer       Customer             @relation(fields: [customerId], references: [id])
+  specifications Specification[]
+  doors          Door[]
+  drawings       Drawing[]
+  costEstimate   ProjectCostEstimate?
+  quotations     Quotation[]
+  activityEvents ActivityEvent[]
+
+  @@index([status])
+  @@index([customerId])
+  @@index([targetDate])
+}
+
+model Specification {
+  id             String              @id @default(cuid())
+  projectId      String
+  sourceText     String
+  extractionMode ExtractionMode      @default(RULE_BASED)
+  aiModel        String?
+  approvedRefs   String[]            @default([])
+  parsedDraft    Json
+  status         SpecificationStatus @default(NEEDS_REVIEW)
+  reviewNote     String?
+  reviewerId     String?
+  reviewedAt     DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  project  Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reviewer User?   @relation(fields: [reviewerId], references: [id])
+
+  @@index([projectId, createdAt])
+}
+
+model Door {
+  id            String       @id @default(cuid())
+  projectId     String
+  reference     String
+  category      DoorCategory @default(STANDARD)
+  qty           Int          @default(1)
+  heightMm      Int
+  widthMm       Int
+  fireRating    String?
+  frameMaterial String?
+  notes         String?
+  reviewStatus  ReviewStatus @default(DRAFT)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  project        Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  hardware       DoorHardware[]
+  drawings       Drawing[]
+  bomLines       BOMLine[]
+  quotationLines QuotationLine[]
+
+  @@unique([projectId, reference])
+  @@index([projectId])
+}
+
+model DoorHardware {
+  id              String           @id @default(cuid())
+  doorId          String
+  category        HardwareCategory
+  description     String
+  quantityPerDoor Int              @default(1)
+  verified        Boolean          @default(false)
+
+  door Door @relation(fields: [doorId], references: [id], onDelete: Cascade)
+
+  @@index([doorId])
+}
+
+model Drawing {
+  id        String   @id @default(cuid())
+  projectId String
+  doorId    String?
+  title     String
+  createdAt DateTime @default(now())
+
+  project   Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  door      Door?             @relation(fields: [doorId], references: [id], onDelete: SetNull)
+  revisions DrawingRevision[]
+
+  @@unique([projectId, title])
+  @@index([projectId])
+}
+
+model DrawingRevision {
+  id               String         @id @default(cuid())
+  drawingId        String
+  revisionCode     String
+  fileLocation     String
+  originalFileName String
+  mimeType         String
+  sizeBytes        Int            @default(0)
+  note             String?
+  status           RevisionStatus @default(DRAFT)
+  uploadedById     String?
+  reviewerId       String?
+  reviewedAt       DateTime?
+  releasedAt       DateTime?
+  releasedById     String?
+  createdAt        DateTime       @default(now())
+
+  drawing    Drawing @relation(fields: [drawingId], references: [id], onDelete: Cascade)
+  uploadedBy User?   @relation("RevisionUploader", fields: [uploadedById], references: [id])
+  reviewer   User?   @relation("RevisionReviewer", fields: [reviewerId], references: [id])
+  releasedBy User?   @relation("RevisionReleaser", fields: [releasedById], references: [id])
+
+  @@unique([drawingId, revisionCode])
+  @@index([drawingId])
+}
+
+model BOMLine {
+  id            String  @id @default(cuid())
+  doorId        String
+  componentName String
+  qtyPerDoor    Decimal @db.Decimal(10, 3)
+  unitCost      Decimal @db.Decimal(12, 2)
+  notes         String?
+  isEstimate    Boolean @default(true)
+  position      Int     @default(0)
+
+  door Door @relation(fields: [doorId], references: [id], onDelete: Cascade)
+
+  @@index([doorId])
+}
+
+model ProjectCostEstimate {
+  projectId        String   @id
+  laborCostPerDoor Decimal  @db.Decimal(12, 2)
+  markupPercent    Decimal  @db.Decimal(6, 2)
+  currency         String   @default("USD")
+  updatedAt        DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Quotation {
+  id                String          @id @default(cuid())
+  projectId         String
+  reference         String          @unique
+  status            QuotationStatus @default(PENDING)
+  mode              QuotationMode
+  syncState         SyncState       @default(NOT_SYNCED)
+  idempotencyKey    String
+  odooModel         String?
+  odooOrderId       Int?
+  externalReference String?
+  lastSyncAt        DateTime?
+  lastSyncError     String?
+  subtotal          Decimal         @db.Decimal(14, 2)
+  currency          String          @default("USD")
+  createdById       String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  project   Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy User?           @relation(fields: [createdById], references: [id])
+  lines     QuotationLine[]
+
+  @@unique([projectId, idempotencyKey])
+  @@index([projectId])
+}
+
+model QuotationLine {
+  id          String  @id @default(cuid())
+  quotationId String
+  doorId      String?
+  description String
+  qty         Int
+  unitPrice   Decimal @db.Decimal(12, 2)
+  lineTotal   Decimal @db.Decimal(14, 2)
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  door      Door?     @relation(fields: [doorId], references: [id], onDelete: SetNull)
+
+  @@index([quotationId])
+}
+
+model ActivityEvent {
+  id        String   @id @default(cuid())
+  projectId String?
+  actorId   String?
+  type      String
+  summary   String
+  createdAt DateTime @default(now())
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  actor   User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt])
+  @@index([createdAt])
+}
+
+/// Which Odoo product Atome uses for each door category when it creates a quotation in Odoo.
+model OdooProductMapping {
+  category        DoorCategory @id
+  odooProductId   Int
+  odooProductName String
+  updatedById     String?
+  updatedAt       DateTime     @updatedAt
+}
+
+/// Small app-wide settings managed from the UI (for example whether Atome may create customers in Odoo).
+model AppSetting {
+  key         String   @id
+  value       String
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
